@@ -8,117 +8,79 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        :root {
-            --bg: #87CEEB; --text: #000000; --box: rgba(255,255,255,0.4);
-            --dev: #1E4D6B; --cloud-op: 0.9; --tgl-bg: #FFFFFF; --tgl-txt: #000000;
-        }
-        [data-theme="dark"] {
-            --bg: #0B0E14; --text: #FFFFFF; --box: rgba(30,41,59,0.7);
-            --dev: #58a6ff; --cloud-op: 0.6; --tgl-bg: #1F2937; --tgl-txt: #FFFFFF;
-        }
         body {
-            background-color: var(--bg); margin: 0; padding: 0;
-            font-family: 'Press Start 2P', monospace; display: flex;
-            flex-direction: column; justify-content: space-between;
-            align-items: center; min-height: 100vh; overflow-x: hidden;
-            position: relative; transition: background-color 0.3s;
+            background-color: #87CEEB;
+            margin: 0; padding: 0;
+            font-family: 'Press Start 2P', monospace;
+            display: flex; flex-direction: column;
+            justify-content: space-between; align-items: center;
+            min-height: 100vh; overflow-x: hidden; position: relative;
         }
         .theme-toggle-container { position: absolute; top: 20px; left: 20px; z-index: 10; }
         .btn-toggle {
             font-family: 'Press Start 2P', monospace; font-size: 0.65rem;
-            padding: 0.6rem 1rem; background-color: var(--tgl-bg);
-            color: var(--tgl-txt); border: 3px solid #000;
-            box-shadow: 4px 4px 0 #000; cursor: pointer;
+            padding: 0.6rem 1rem; background-color: #FFFFFF;
+            color: #000000; border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000; cursor: pointer;
         }
-        .btn-toggle:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
-        #starCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none; }
-        [data-theme="dark"] #starCanvas { display: block; }
         .clouds-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 2; pointer-events: none; }
-        .cloud { position: absolute; width: 120px; height: auto; image-rendering: pixelated; opacity: var(--cloud-op); animation: move linear infinite; }
-        
-        /* Light Mode Base Clouds */
+        .cloud { position: absolute; width: 120px; height: auto; image-rendering: pixelated; animation: move linear infinite; }
         .cloud1 { top: 12%; animation-duration: 25s; left: -150px; }
         .cloud2 { top: 38%; animation-duration: 38s; left: -180px; animation-delay: 4s; }
         .cloud3 { top: 60%; animation-duration: 20s; left: -120px; animation-delay: 11s; }
-        
-        /* Massive Dark Mode Exclusive Clouds Group */
         .extra-cloud { display: none; }
-        [data-theme="dark"] .extra-cloud { display: block; }
-        
-        .cloud4 { top: 5%; animation-duration: 22s; left: -160px; animation-delay: 2s; }
-        .cloud5 { top: 20%; animation-duration: 31s; left: -140px; animation-delay: 5s; }
-        .cloud6 { top: 30%; animation-duration: 27s; left: -170px; animation-delay: 8s; }
-        .cloud7 { top: 45%; animation-duration: 35s; left: -150px; animation-delay: 1s; }
-        .cloud8 { top: 52%; animation-duration: 18s; left: -130px; animation-delay: 14s; }
-        .cloud9 { top: 68%; animation-duration: 29s; left: -160px; animation-delay: 6s; }
-        .cloud10 { top: 78%; animation-duration: 24s; left: -180px; animation-delay: 3s; }
-        .cloud11 { top: 88%; animation-duration: 33s; left: -140px; animation-delay: 10s; }
-
         @keyframes move { 0% { transform: translateX(-10%); } 100% { transform: translateX(120vw); } }
         .content { text-align: center; z-index: 3; padding: 2rem; max-width: 800px; margin: auto; display: flex; flex-direction: column; align-items: center; }
         .avatar { width: 100px; height: auto; image-rendering: pixelated; margin-bottom: 1rem; }
-        h1 { font-size: 3rem; margin: 0 0 2rem 0; line-height: 1.5; text-shadow: 4px 4px 0 #000; }
-        .text-white { color: #FFF; }
-        .text-dark-blue { color: var(--dev); transition: color 0.3s; }
-        p { color: var(--text); font-size: 0.9rem; line-height: 2; background: var(--box); padding: 1.5rem; border-radius: 8px; border: 4px solid #000; box-shadow: 6px 6px 0 #000; transition: background 0.3s, color 0.3s; }
+        h1 { font-size: 3rem; margin: 0 0 2rem 0; line-height: 1.5; text-shadow: 4px 4px 0px #000000; color: #FFFFFF; }
+        .text-dev { color: #1E4D6B; }
+        p { color: #000000; font-size: 0.9rem; line-height: 2; background: rgba(255, 255, 255, 0.4); padding: 1.5rem; border-radius: 8px; border: 4px solid #000000; box-shadow: 6px 6px 0px #000000; }
         .footer { z-index: 3; margin-bottom: 3rem; width: 100%; text-align: center; }
-        .btn-itch { display: inline-block; background-color: #FA5C5C; color: #FFF; text-decoration: none; padding: 1rem 2rem; font-size: 0.8rem; border: 4px solid #000; box-shadow: 6px 6px 0 #000; }
-        .btn-itch:hover { background-color: #FF6B6B; }
-        .btn-itch:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 #000; }
+        .btn-itch { display: inline-block; background-color: #FA5C5C; color: #FFFFFF; text-decoration: none; padding: 1rem 2rem; font-size: 0.8rem; border: 4px solid #000000; box-shadow: 6px 6px 0px #000000; }
+        
+        /* Dark Theme Styles Overrides */
+        body.dark-mode { background-color: #0B0E14; }
+        body.dark-mode h1 { color: #FFFFFF; }
+        body.dark-mode .text-dev { color: #58a6ff; }
+        body.dark-mode p { color: #FFFFFF; background: rgba(30, 41, 59, 0.7); }
+        body.dark-mode .btn-toggle { background-color: #1F2937; color: #FFFFFF; }
+        body.dark-mode .extra-cloud { display: block; }
+        body.dark-mode .cloud4 { top: 5%; animation-duration: 22s; left: -160px; animation-delay: 2s; }
+        body.dark-mode .cloud5 { top: 20%; animation-duration: 31s; left: -140px; animation-delay: 5s; }
+        body.dark-mode .cloud6 { top: 30%; animation-duration: 27s; left: -170px; animation-delay: 8s; }
+        body.dark-mode .cloud7 { top: 45%; animation-duration: 35s; left: -150px; animation-delay: 1s; }
+        body.dark-mode .cloud8 { top: 70%; animation-duration: 29s; left: -160px; animation-delay: 6s; }
     </style>
 </head>
 <body>
     <div class="theme-toggle-container"><button class="btn-toggle" id="themeToggleBtn">DARK MODE</button></div>
-    <canvas id="starCanvas"></canvas>
     <div class="clouds-container">
         <img src="cloudlight.png" alt="Cloud" class="cloud cloud1" id="c1">
         <img src="cloudlight.png" alt="Cloud" class="cloud cloud2" id="c2">
         <img src="cloudlight.png" alt="Cloud" class="cloud cloud3" id="c3">
-        <!-- Massively expanded storm cloud layer -->
         <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud4">
         <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud5">
         <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud6">
         <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud7">
         <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud8">
-        <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud9">
-        <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud10">
-        <img src="clouddark.png" alt="Cloud" class="cloud extra-cloud cloud11">
     </div>
     <div class="content">
         <img src="airdevishuge.png" alt="Avatar" class="avatar">
-        <h1><span class="text-white">Air</span><span class="text-dark-blue">Developer</span></h1>
+        <h1>Air<span class="text-dev">Developer</span></h1>
         <p>Hello! i am AirDeveloper a Indie gameDev<br><br>I made Projects like: Stupid clicker, Plants Vs Zombies Platformer MOBILE!<br><br>And more!</p>
     </div>
     <div class="footer"><a href="https://itch.io" class="btn-itch" target="_blank">Go To my itch.io?</a></div>
     <script>
         const toggleBtn = document.getElementById('themeToggleBtn');
         const baseClouds = [document.getElementById('c1'), document.getElementById('c2'), document.getElementById('c3')];
-        const canvas = document.getElementById('starCanvas'); const ctx = canvas.getContext('2d');
-        const starImg = new Image(); starImg.src = 'star.png';
-        let stars = [];
-        function resize() {
-            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-            stars = []; for (let i = 0; i < 120; i++) { stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, s: Math.random()*8+6 }); }
-            draw();
-        }
-        function draw() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.imageSmoothingEnabled = false;
-            stars.forEach(function(s) { ctx.drawImage(starImg, s.x, s.s, s.s, s.s); });
-            const cx = canvas.width / 2, cy = canvas.height / 2;
-            const pts = [{x:cx-250,y:cy-220},{x:cx-190,y:cy-210},{x:cx-140,y:cy-180},{x:cx-100,y:cy-130},{x:cx-120,y:cy-80},{x:cx-40,y:cy-70},{x:cx-30,y:cy-120}];
-            ctx.beginPath(); ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
-            for(let i=0; i<pts.length; i++) { if(i===0) ctx.moveTo(pts[i].x+8, pts[i].y+8); else ctx.lineTo(pts[i].x+8, pts[i].y+8); }
-            ctx.lineTo(pts[3].x+8, pts[3].y+8); ctx.stroke();
-            pts.forEach(function(p) { ctx.drawImage(starImg, p.x, p.y, 18, 18); });
-        }
-        starImg.onload = draw; window.addEventListener('resize', resize); window.addEventListener('DOMContentLoaded', resize);
         toggleBtn.addEventListener('click', function() {
-            if (document.documentElement.getAttribute('data-theme') === 'dark') {
-                document.documentElement.removeAttribute('data-theme'); toggleBtn.textContent = 'DARK MODE';
-                baseClouds.forEach(function(c) { c.src = 'cloudlight.png'; });
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                toggleBtn.textContent = 'LIGHT MODE';
+                baseClouds.forEach(function(c) { c.src = 'clouddark.png'; });
             } else {
-                document.documentElement.setAttribute('data-theme', 'dark'); toggleBtn.textContent = 'LIGHT MODE';
-                baseClouds.forEach(function(c) { c.src = 'clouddark.png'; }); draw();
+                toggleBtn.textContent = 'DARK MODE';
+                baseClouds.forEach(function(c) { c.src = 'cloudlight.png'; });
             }
         });
     </script>
